@@ -1,65 +1,131 @@
-import Image from "next/image";
+import dynamic from "next/dynamic";
+import HeroSection from "@/components/sections/HeroSection";
+import StatsSection from "@/components/sections/StatsSection";
+import JsonLd from "@/components/seo/JsonLd";
+
+// Dynamic Section Skeleton Loader to prevent CLS (Cumulative Layout Shift)
+function SectionSkeleton() {
+  return (
+    <div className="min-h-[350px] py-20 bg-navy-950 flex flex-col items-center justify-center px-4 animate-pulse">
+      <div className="h-3 w-28 bg-white/5 rounded-full mb-3" />
+      <div className="h-6 w-56 bg-white/10 rounded-full mb-8" />
+      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="h-40 bg-white/5 border border-white/5 rounded-[20px]" />
+        <div className="h-40 bg-white/5 border border-white/5 rounded-[20px] hidden md:block" />
+        <div className="h-40 bg-white/5 border border-white/5 rounded-[20px] hidden lg:block" />
+      </div>
+    </div>
+  );
+}
+
+// Lazy Load components below the fold
+const AboutSection = dynamic(() => import("@/components/sections/AboutSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const ServicesSection = dynamic(() => import("@/components/sections/ServicesSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const ProjectsSection = dynamic(() => import("@/components/sections/ProjectsSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const LandBrokerageSection = dynamic(() => import("@/components/sections/LandBrokerageSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const InvestmentSection = dynamic(() => import("@/components/sections/InvestmentSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const TimelineSection = dynamic(() => import("@/components/sections/TimelineSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const TrustSection = dynamic(() => import("@/components/sections/TrustSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const TestimonialsSection = dynamic(() => import("@/components/sections/TestimonialsSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const TeamSection = dynamic(() => import("@/components/sections/TeamSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const FAQSection = dynamic(() => import("@/components/sections/FAQSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const ContactSection = dynamic(() => import("@/components/sections/ContactSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
+
+const MapSection = dynamic(() => import("@/components/sections/MapSection"), {
+  loading: () => <SectionSkeleton />,
+  ssr: true,
+});
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="relative min-h-screen bg-navy-950 text-white font-sans">
+      {/* Inject Structured Data JSON-LD for Search Engines */}
+      <JsonLd type="homepage" />
+
+      {/* Hero Section */}
+      <HeroSection />
+
+      {/* Stats counter bar */}
+      <StatsSection />
+
+      {/* About Company */}
+      <AboutSection />
+
+      {/* Services Portfolio */}
+      <ServicesSection />
+
+      {/* Featured Projects Portfolio */}
+      <ProjectsSection />
+
+      {/* Land Brokerage Board */}
+      <LandBrokerageSection />
+
+      {/* Investment Opportunities portfolio */}
+      <InvestmentSection />
+
+      {/* Construction stages Timeline */}
+      <TimelineSection />
+
+      {/* Trust certifications list */}
+      <TrustSection />
+
+      {/* Client reviews slider */}
+      <TestimonialsSection />
+
+      {/* Leadership team directory */}
+      <TeamSection />
+
+      {/* Expandable FAQs accordions */}
+      <FAQSection />
+
+      {/* Conversation callback Form */}
+      <ContactSection />
+
+      {/* Embedded Maps coordinates frame */}
+      <MapSection />
     </div>
   );
 }
